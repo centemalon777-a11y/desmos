@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desmos: SAT Notes</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #4facfe, #6a11cb);
+      color: #1a1a2e;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: rgba(0,0,0,0.85);
+      color: #fff;
+      padding: 20px;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      overflow-y: auto;
+    }
+
+    .sidebar h2 {
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      color: #4facfe;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar ul li {
+      margin: 12px 0;
+    }
+
+    .sidebar ul a {
+      text-decoration: none;
+      color: #ddd;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .sidebar ul a:hover {
+      color: #4facfe;
+    }
+
+    /* Main content */
+    .content {
+      margin-left: 260px;
+      flex: 1;
+      padding: 30px;
+    }
+
+    header {
+      text-align: center;
+      color: white;
+      margin-bottom: 25px;
+      padding: 15px;
+      background: rgba(0,0,0,0.4);
+      border-radius: 12px;
+    }
+
+    .topic {
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .topic h2 {
+      color: #6a11cb;
+      margin-bottom: 15px;
+    }
+
+    .images {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+    }
+
+    .images img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .images img:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: rgba(0,0,0,0.8);
+      color: #fff;
+      margin-top: 30px;
+      border-radius: 12px;
+    }
+
+    /* Responsive */
+    @media(max-width: 900px){
+      .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        display: flex;
+        justify-content: center;
+      }
+      .content {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar Navigation -->
+  <div class="sidebar">
+    <h2>📑 Topics</h2>
+    <ul>
+      <li><a href="#topic1">System of Equations</a></li>
+      <li><a href="#topic2">Single Variable Equations</a></li>
+      <li><a href="#topic3">Evaluating Functions</a></li>
+      <li><a href="#topic4">Tables & Regression</a></li>
+      <li><a href="#topic5">Constants</a></li>
+      <li><a href="#topic6">Number of Solutions</a></li>
+      <li><a href="#topic7">Max & Min Values</a></li>
+      <li><a href="#topic8">Circle</a></li>
+    </ul>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+    <header>
+      <h1>📘 Desmos SAT Notes</h1>
+      <p>Quick access to solved examples & diagrams</p>
+    </header>
+
+    <div class="topic" id="topic1">
+      <h2>1. System of Equations</h2>
+      <div class="images">
+        <img src="pout.PNG" alt="System of equations 1">
+        <img src="dks.png" alt="System of equations 2">
+      </div>
+    </div>
+
+    <div class="topic" id="topic2">
+      <h2>2. Single Variable Equations</h2>
+      <div class="images">
+        <img src="singa.PNG" alt="Single variable 1">
+        <img src="weq.png" alt="Single variable 2">
+        <img src="rewza.PNG" alt="Single variable 3">
+      </div>
+    </div>
+
+    <div class="topic" id="topic3">
+      <h2>3. Evaluating Functions</h2>
+      <div class="images">
+        <img src="wqa.PNG" alt="Function 1">
+        <img src="qwe.png" alt="Function 2">
+        <img src="qas.png" alt="Function 3">
+        <img src="ewq.PNG" alt="Function 4">
+      </div>
+    </div>
+
+    <div class="topic" id="topic4">
+      <h2>4. Tables / Linear Regression</h2>
+      <div class="images">
+        <img src="saq.PNG" alt="Table 1">
+        <img src="wsd.png" alt="Table 2">
+        <img src="ACV.png" alt="Table 3">
+        <img src="asv.png" alt="Table 4">
+        <img src="aqc.png" alt="Table 5">
+      </div>
+    </div>
+
+    <div class="topic" id="topic5">
+      <h2>5. Constants</h2>
+      <div class="images">
+        <img src="const.PNG" alt="Constant 1">
+        <img src="fds.png" alt="Constant 2">
+      </div>
+    </div>
+
+    <div class="topic" id="topic6">
+      <h2>6. Number of Solutions</h2>
+      <div class="images">
+        <img src="nbv.PNG" alt="Solution 1">
+        <img src="inter.png" alt="Solution 2">
+      </div>
+    </div>
+
+    <div class="topic" id="topic7">
+      <h2>7. Maximum and Minimum Values</h2>
+      <div class="images">
+        <img src="fcv.PNG" alt="Max min 1">
+        <img src="SQQ.png" alt="Max min 2">
+      </div>
+    </div>
+
+    <div class="topic" id="topic8">
+      <h2>8. Circle</h2>
+      <div class="images">
+        <img src="circ.PNG" alt="Circle 1">
+        <img src="xxz.png" alt="Circle 2">
+      </div>
+    </div>
+
+    <footer>
+      &copy; 2025 Desmos SAT Notes | Organized for Easy Learning
+    </footer>
+  </div>
+</body>
+</html>
+

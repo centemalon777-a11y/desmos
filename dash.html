@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="dashboard-container">
+    <h2>Welcome, <span id="studentName"></span></h2>
+    <h3>Select Field</h3>
+    <div id="fields">
+        <button onclick="selectField('Art')">Art</button>
+        <button onclick="selectField('Science')">Science</button>
+        <button onclick="selectField('Commercial')">Commercial</button>
+    </div>
+    <div id="topics"></div>
+</div>
+
+<script >
+  const student = JSON.parse(localStorage.getItem('student'));
+if(!student){
+    window.location.href = "index.html";
+}
+
+document.getElementById('studentName').textContent = student.username;
+
+const topicsData = {
+    "Art": {
+        "JSS1": ["Drawing Basics", "Color Theory"],
+        "JSS2": ["Painting Techniques", "Sculpture"],
+        "SS1": ["Advanced Art History", "Modern Art"]
+    },
+    "Science": {
+        "JSS1": ["Basic Physics", "Biology Intro"],
+        "JSS2": ["Chemistry Basics", "Human Anatomy"],
+        "SS1": ["Advanced Physics", "Organic Chemistry"]
+    },
+    "Commercial": {
+        "JSS1": ["Introduction to Commerce", "Business Basics"],
+        "JSS2": ["Accounting Basics", "Marketing Fundamentals"],
+        "SS1": ["Economics", "Entrepreneurship"]
+    }
+};
+
+function selectField(field){
+    const topicsDiv = document.getElementById('topics');
+    topicsDiv.innerHTML = `<h3>${field} Topics for ${student.class}</h3>`;
+    const topics = topicsData[field][student.class];
+    topics.forEach(topic => {
+        const btn = document.createElement('button');
+        btn.textContent = topic;
+        btn.onclick = () => alert(`Start practicing: ${topic}`);
+        topicsDiv.appendChild(btn);
+    });
+}
+
+</script>
+</body>
+</html>

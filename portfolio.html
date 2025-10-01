@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jane Doe | Portfolio</title>
+  <style>
+    body {
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      background: #f4f6fb;
+      margin: 0;
+      color: #222;
+    }
+    header {
+      background: linear-gradient(90deg, #0b63ff 0%, #1e293b 100%);
+      color: #fff;
+      padding: 48px 0 32px 0;
+      text-align: center;
+      box-shadow: 0 4px 24px rgba(11,99,255,0.08);
+    }
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #fff;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.6rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    header p {
+      margin: 10px 0 0;
+      font-size: 1.2rem;
+      color: #e0e7ff;
+    }
+    nav {
+      margin-top: 22px;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 18px;
+      font-weight: 500;
+      font-size: 1.05rem;
+      transition: color 0.2s;
+    }
+    nav a:hover {
+      color: #ffd700;
+    }
+    main {
+      max-width: 900px;
+      margin: 38px auto;
+      padding: 0 18px;
+    }
+    section {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+      margin-bottom: 32px;
+      padding: 32px 28px;
+    }
+    h2 {
+      margin-top: 0;
+      color: #0b63ff;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .about {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      align-items: center;
+    }
+    .about-text {
+      flex: 1 1 260px;
+      font-size: 1.08rem;
+      color: #374151;
+    }
+    .about-img {
+      flex: 0 0 120px;
+      text-align: center;
+    }
+    ul.projects {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    ul.projects li {
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    ul.projects li:last-child {
+      border-bottom: none;
+    }
+    .project-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .project-desc {
+      color: #475569;
+      margin: 4px 0 8px 0;
+    }
+    .project-links a {
+      color: #0b63ff;
+      text-decoration: none;
+      margin-right: 14px;
+      font-size: 0.98rem;
+      transition: color 0.2s;
+    }
+    .project-links a:hover {
+      color: #1e293b;
+      text-decoration: underline;
+    }
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .skill {
+      background: #e0e7ff;
+      color: #0b63ff;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      box-shadow: 0 2px 8px rgba(11,99,255,0.04);
+    }
+    .contact-info {
+      font-size: 1.08rem;
+      color: #374151;
+    }
+    .contact-info a {
+      color: #0b63ff;
+      text-decoration: none;
+      margin-right: 18px;
+      transition: color 0.2s;
+    }
+    .contact-info a:hover {
+      color: #1e293b;
+      text-decoration: underline;
+    }
+    footer {
+      text-align: center;
+      color: #6b7280;
+      margin: 48px 0 24px;
+      font-size: 0.98rem;
+    }
+    @media (max-width: 700px) {
+      main { padding: 0 8px; }
+      section { padding: 18px 10px; }
+      .about { flex-direction: column; gap: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Jane Doe" class="avatar" />
+    <h1>Jane Doe</h1>
+    <p>Senior Web Developer & UI Designer</p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <main>
+    <section id="about">
+      <h2>About Me</h2>
+      <div class="about">
+        <div class="about-text">
+          <p>
+            I'm Jane, a senior web developer and UI designer with 7+ years of experience building scalable, user-focused web applications. I specialize in React, modern CSS, and design systems. My passion is crafting beautiful, accessible interfaces that solve real problems.
+          </p>
+          <p>
+            I enjoy collaborating with teams, mentoring junior devs, and learning new technologies. Let's build something amazing together!
+          </p>
+        </div>
+        <div class="about-img">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Jane Doe" class="avatar" />
+        </div>
+      </div>
+    </section>
+    <section id="projects">
+      <h2>Featured Projects</h2>
+      <ul class="projects">
+        <li>
+          <span class="project-title">Portfolio Website</span>
+          <div class="project-desc">
+            Responsive personal portfolio built with React and Tailwind CSS. Features smooth animations and a CMS-powered blog.
+          </div>
+          <div class="project-links">
+            <a href="#">Live Demo</a>
+            <a href="#">GitHub</a>
+          </div>
+        </li>
+        <li>
+          <span class="project-title">Coffee Shop Landing Page</span>
+          <div class="project-desc">
+            Elegant landing page for a local coffee shop. Includes menu, gallery, and online ordering integration.
+          </div>
+          <div class="project-links">
+            <a href="#">Live Demo</a>
+            <a href="#">GitHub</a>
+          </div>
+        </li>
+        <li>
+          <span class="project-title">Task Manager App</span>
+          <div class="project-desc">
+            Full-stack app for organizing daily tasks. Built with Node.js, Express, and MongoDB. Features authentication and drag-and-drop UI.
+          </div>
+          <div class="project-links">
+            <a href="#">Live Demo</a>
+            <a href="#">GitHub</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills">
+        <span class="skill">HTML5</span>
+        <span class="skill">CSS3</span>
+        <span class="skill">JavaScript</span>
+        <span class="skill">React</span>
+        <span class="skill">TypeScript</span>
+        <span class="skill">Node.js</span>
+        <span class="skill">Figma</span>
+        <span class="skill">UI/UX Design</span>
+        <span class="skill">Accessibility</span>
+      </div>
+    </section>
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="contact-info">
+        Email: <a href="mailto:jane@example.com">jane@example.com</a><br>
+        LinkedIn: <a href="#">linkedin.com/in/janedoe</a><br>
+        GitHub: <a href="#">github.com/janedoe</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    &copy; 2025 Jane Doe. All rights reserved.
+  </footer>
+</body>
+</html>

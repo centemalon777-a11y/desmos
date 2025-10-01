@@ -1,0 +1,37 @@
+<!-- Add this section to your e-commerce site (e.g., below your features or in a new page) -->
+<section id="transfer" style="max-width:500px;margin:48px auto;background:#fff;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,0.07);padding:32px;">
+  <h2 style="color:#0b63ff;font-size:1.4rem;margin-bottom:18px;">Transfer Funds</h2>
+  <form id="transferForm" style="display:flex;flex-direction:column;gap:18px;">
+    <div>
+      <label for="fromAccount" style="font-weight:600;">From Account:</label><br>
+      <input type="text" id="fromAccount" name="fromAccount" placeholder="Enter your account number" required style="width:100%;padding:8px;border-radius:6px;border:1px solid #e5e7eb;">
+    </div>
+    <div>
+      <label for="toAccount" style="font-weight:600;">To Account:</label><br>
+      <input type="text" id="toAccount" name="toAccount" placeholder="Recipient account number" required style="width:100%;padding:8px;border-radius:6px;border:1px solid #e5e7eb;">
+    </div>
+    <div>
+      <label for="amount" style="font-weight:600;">Amount (₦):</label><br>
+      <input type="number" id="amount" name="amount" min="1" placeholder="Amount to transfer" required style="width:100%;padding:8px;border-radius:6px;border:1px solid #e5e7eb;">
+    </div>
+    <button type="submit" style="background:#10b981;color:#fff;border:none;padding:12px 0;border-radius:8px;font-weight:600;font-size:1rem;cursor:pointer;">Transfer</button>
+    <div id="transferResult" style="margin-top:10px;font-weight:600;"></div>
+  </form>
+</section>
+<script>
+  document.getElementById('transferForm').onsubmit = function(e) {
+    e.preventDefault();
+    const from = document.getElementById('fromAccount').value.trim();
+    const to = document.getElementById('toAccount').value.trim();
+    const amount = document.getElementById('amount').value.trim();
+    const result = document.getElementById('transferResult');
+    if (from && to && amount && parseFloat(amount) > 0) {
+      result.style.color = "#10b981";
+      result.textContent = `Transfer of ₦${parseFloat(amount).toLocaleString()} from ${from} to ${to} successful!`;
+      this.reset();
+    } else {
+      result.style.color = "#ef4444";
+      result.textContent = "Please fill all fields correctly.";
+    }
+  };
+</script>

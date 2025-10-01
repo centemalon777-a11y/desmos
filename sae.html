@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WAEC Past Questions — Year by Year</title>
+  <style>
+    body{font-family:Inter,system-ui,Arial;max-width:980px;margin:28px auto;padding:20px;color:#111}
+    h1{font-size:1.6rem}
+    .year{border:1px solid #e6e6e6;border-radius:10px;padding:12px;margin:12px 0;background:#fff}
+    .subject{margin:6px 0}
+    .subject a{color:#0b74de;text-decoration:none}
+    .controls{margin:12px 0}
+    .search{padding:8px;border-radius:8px;border:1px solid #ddd;width:100%;box-sizing:border-box}
+    .note{color:#555;font-size:0.95rem;margin-top:14px}
+    .badge{display:inline-block;background:#f3f4f6;border-radius:6px;padding:4px 8px;margin-left:8px;font-size:0.85rem}
+  </style>
+</head>
+<body>
+  <h1>WAEC Past Questions — Year-by-Year (Starter)</h1>
+  <p class="note">This page lists WAEC past papers arranged by year. Add or change links in the <code>papers</code> array below to include more subjects or years.</p>
+
+  <div class="controls">
+    <input id="q" class="search" placeholder="Filter year or subject (example: 2024 or Mathematics)"/>
+  </div>
+
+  <div id="list"></div>
+
+  <script>
+    // === EDIT this data: add years, subjects, and direct links to PDFs or pages ===
+    // Each entry: { year: "YYYY", subject: "Subject name", link: "https://..." }
+    // You can include many entries per year.
+    const papers = [
+      // Example 2024 entries (replace/add as needed)
+      { year: "2024", subject: "Mathematics (Paper 1 & 2)", link: "https://myschool.ng/classroom/mathematics?exam_type=waec&exam_year=2024" },
+      { year: "2024", subject: "Chemistry (2024)", link: "https://myschool.ng/classroom/chemistry?exam_type=waec&exam_year=2024" },
+
+      // Example 2023/2022 range available on a provider site
+      { year: "2023", subject: "Mathematics (2019–2023 collection)", link: "https://cheetahwaec.com/past-papers" },
+      { year: "2022", subject: "English Language (collection)", link: "https://myschoolgist.com/ng/free-waec-past-questions-and-answers/" },
+
+      // Example quiz / practice site (CBT-style practice)
+      { year: "Various", subject: "WAEC quiz / practice (many subjects)", link: "https://waecquiz.awajis.com/" }
+    ];
+
+    // Utility: group by year for rendering
+    function groupByYear(arr){
+      const map = {};
+      arr.forEach(item => {
+        if(!map[item.year]) map[item.year] = [];
+        map[item.year].push(item);
+      });
+      return map;
+    }
+
+    const container = document.getElementById('list');
+    const data = groupByYear(papers);
+
+    function render(filter = ""){
+      container.innerHTML = "";
+      // Sort years descending
+      const years = Object.keys(data).sort((a,b)=>b.localeCompare(a));
+      years.forEach(year=>{
+        // if filter present, skip year if neither year nor subjects match
+        const items = data[year].filter(it => {
+          const f = filter.trim().toLowerCase();
+          if(!f) return true;
+          return year.toLowerCase().includes(f) || it.subject.toLowerCase().includes(f);
+        });
+        if(items.length === 0) return;
+
+        const ydiv = document.createElement('div');
+        ydiv.className = 'year';
+        ydiv.innerHTML = `<strong>${year}</strong> <span class="badge">${items.length} subject(s)</span>`;
+        items.forEach(it=>{
+          const s = document.createElement('div');
+          s.className = 'subject';
+          s.innerHTML = `<a href="${it.link}" target="_blank" rel="noopener noreferrer">${it.subject}</a>`;
+          ydiv.appendChild(s);
+        });
+        container.appendChild(ydiv);
+      });
+    }
+
+    // initial render
+    render();
+
+    // filter input
+    document.getElementById('q').addEventListener('input', function(e){
+      render(e.target.value);
+    });
+
+    // === Helpful notes for you:
+    // - Replace the sample links above with direct PDF URLs for each past paper (subject + year).
+    // - If you want to export as JSON, you can stringify the 'papers' array:
+    //     const json = JSON.stringify(papers, null, 2);
+    //   and save to a file.
+    // - If you want me to auto-generate a full year-by-year JSON (e.g., 2000–2024) with
+    //   subjects and links, tell me which subjects/years you want prioritized and I will expand it.
+  </script>
+
+  <p class="note">Sources used for the example links above: collections of WAEC past papers and practice quizzes. (Replace with direct PDF links for specific years/subjects.)</p>
+  <p class="note"><strong>Copyright & Usage:</strong> Many past papers are shared by third-party sites. Always respect WAEC's copyright and use materials for personal study only.</p>
+</body>
+</html>

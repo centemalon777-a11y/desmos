@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Practice Website</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+.container {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    width: 400px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+input, button, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+}
+button {
+    background: #007bff;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+button:hover {
+    background: #0056b3;
+}
+#fields button, #topics button, .quiz-option {
+    width: 90%;
+    margin: 5px 0;
+}
+#errorMsg, #adminMsg, #scoreDisplay {
+    color: red;
+    font-size: 0.9em;
+}
+.hidden {
+    display: none;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="loginPage">
+    <h2>Student Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button id="loginBtn">Login</button>
+    <p id="errorMsg"></p>
+</div>
+
+<div class="container hidden" id="dashboardPage">
+    <h2>Welcome, <span id="studentName"></span></h2>
+    <h3>Select Field</h3>
+    <div id="fields">
+        <button onclick="selectField('Art')">Art</button>
+        <button onclick="selectField('Science')">Science</button>
+        <button onclick="selectField('Commercial')">Commercial</button>
+    </div>
+    <div id="topics"></div>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<div class="container hidden" id="quizPage">
+    <h2 id="quizTitle"></h2>
+    <div id="questionContainer"></div>
+    <button id="nextBtn">Next</button>
+    <p id="scoreDisplay"></p>
+    <button onclick="backToDashboard()">Back to Dashboard</button>
+</div>
+
+<script>
+// ----- DATA -----
+const students = [
+    { username: "john", password: "123", class: "JSS1" },
+    { username: "emily", password: "456", class: "SS1" }
+];
+
+const topicsData = {
+    "Art": {
+        "JSS1": ["Drawing Basics", "Color Theory"],
+        "JSS2": ["Painting Techniques", "Sculpture"],
+        "SS1": ["Advanced Art History", "Modern Art"]
+    },
+    "Science": {
+        "JSS1": ["Basic Physics", "Biology Intro"],
+        "JSS2": ["Chemistry Basics", "Human Anatomy"],
+        "SS1": ["Advanced Physics", "Organic Chemistry"]
+    },
+    "Commercial": {
+        "JSS1": ["Introduction to Commerce", "Business Basics"],
+        "JSS2": ["Accounting Basics", "Marketing Fundamentals"],
+        "SS1": ["Economics", "Entrepreneurship"]
+    }
+};
+
+const questionsDB = {
+    "Drawing Basics": [
+        { q: "Which tool is used for sketching?", options: ["Pencil", "Pen", "Brush"], answer: "Pencil" },
+        { q: "Primary colors include?", options: ["Red, Blue, Green", "Red, Yellow, Blue", "Red, White, Black"], answer: "Red, Yellow, Blue" },
+        { q: "What is shading used for?", options: ["Texture", "Depth", "Coloring"], answer: "Depth" }
+    ],
+    "Color Theory": [
+        { q: "Mixing red and blue gives?", options: ["Purple", "Green", "Orange"], answer: "Purple" },
+        { q: "Complementary color of green is?", options: ["Red", "Blue", "Yellow"], answer: "Red" }
+    ],
+    "Basic Physics": [
+        { q: "Gravity is measured in?", options: ["m/s", "m/s²", "N"], answer: "m/s²" },
+        { q: "Force = ?", options: ["Mass x Acceleration", "Mass / Acceleration", "Mass + Acceleration"], answer: "Mass x Acceleration" }
+    ],
+    "Biology Intro": [
+        { q: "Basic unit of life is?", options: ["Atom", "Cell", "Molecule"], answer: "Cell" }
+    ]
+};
+
+// ----- LOGIN -----
+let currentStudent = null;
+const loginPage = document.getElementById('loginPage');
+const dashboardPage = document.getElementById('dashboardPage');
+const quizPage = document.getElementById('quizPage');
+const errorMsg = document.getElementById('errorMsg');
+
+document.getElementById('loginBtn').addEventListener('click', function(){
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    const student = students.find(s => s.username === username && s.password === password);
+    if(student){
+        currentStudent = student;
+        loginPage.classList.add('hidden');
+        dashboardPage.classList.remove('hidden');
+        document.getElementById('studentName').textContent = student.username;
+    } else {
+        errorMsg.textContent = "Invalid username or password!";
+    }
+});
+
+// ----- DASHBOARD -----
+function selectField(field){
+    const topicsDiv = document.getElementById('topics');
+    topicsDiv.innerHTML = `<h3>${field} Topics for ${currentStudent.class}</h3>`;
+    const topics = topicsData[field][currentStudent.class];
+    topics.forEach(topic => {
+        const btn = document.createElement('button');
+        btn.textContent = topic;
+        btn.onclick = () => startQuiz(field, topic);
+        topicsDiv.appendChild(btn);
+    });
+}
+
+function logout(){
+    currentStudent = null;
+    loginPage.classList.remove('hidden');
+    dashboardPage.classList.add('hidden');
+}
+
+// ----- QUIZ -----
+let currentQuiz = null;
+let questions = [];
+let currentIndex = 0;
+let score = 0;
+
+function startQuiz(field, topic){
+    currentQuiz = {field, topic};
+    questions = questionsDB[topic] || [];
+    currentIndex = 0;
+    score = 0;
+    dashboardPage.classList.add('hidden');
+    quizPage.classList.remove('hidden');
+    document.getElementById('quizTitle').textContent = `${field} - ${topic}`;
+    showQuestion();
+}
+
+const questionContainer = document.getElementById('questionContainer');
+const nextBtn = document.getElementById('nextBtn');
+const scoreDisplay = document.getElementById('scoreDisplay');
+
+function showQuestion(){
+    if(currentIndex >= questions.length){
+        questionContainer.innerHTML = `<h3>Quiz Completed!</h3><p>Your Score: ${score} / ${questions.length}</p>`;
+        nextBtn.style.display = "none";
+        saveScore();
+        return;
+    }
+    const q = questions[currentIndex];
+    let html = `<p>${q.q}</p>`;
+    q.options.forEach(opt => {
+        html += `<button class="quiz-option" onclick="answer('${opt}')">${opt}</button>`;
+    });
+    questionContainer.innerHTML = html;
+}
+
+function answer(selected){
+    if(selected === questions[currentIndex].answer) score++;
+    currentIndex++;
+    showQuestion();
+}
+
+nextBtn.onclick = showQuestion;
+
+function saveScore(){
+    let allScores = JSON.parse(localStorage.getItem('scores')) || {};
+    const studentScores = allScores[currentStudent.username] || {};
+    studentScores[currentQuiz.topic] = score;
+    allScores[currentStudent.username] = studentScores;
+    localStorage.setItem('scores', JSON.stringify(allScores));
+    scoreDisplay.textContent = "Score saved!";
+}
+
+function backToDashboard(){
+    quizPage.classList.add('hidden');
+    dashboardPage.classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>

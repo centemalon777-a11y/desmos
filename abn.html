@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Event Booking Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background: #f7fafc;
+      margin: 0;
+      color: #222;
+    }
+    header {
+      background: linear-gradient(90deg, #0b63ff 0%, #10b981 100%);
+      color: #fff;
+      padding: 48px 0 32px 0;
+      text-align: center;
+      box-shadow: 0 4px 24px rgba(11,99,255,0.08);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    header p {
+      margin: 14px 0 0;
+      font-size: 1.18rem;
+      color: #e0e7ff;
+    }
+    nav {
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      padding: 18px 0;
+      margin-bottom: 32px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav a {
+      color: #0b63ff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.08rem;
+      padding: 8px 18px;
+      border-radius: 6px;
+      transition: background 0.2s, color 0.2s;
+      position: relative;
+    }
+    nav a:hover, nav a.active {
+      background: #e0e7ff;
+      color: #10b981;
+    }
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+      padding: 48px 32px;
+    }
+    .section-title {
+      font-size: 1.5rem;
+      color: #0b63ff;
+      font-weight: 700;
+      margin-bottom: 18px;
+      border-left: 5px solid #10b981;
+      padding-left: 12px;
+    }
+    .event-list {
+      margin-bottom: 32px;
+    }
+    .event-card {
+      background: #e0e7ff;
+      border-radius: 14px;
+      padding: 24px 18px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(11,99,255,0.04);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .event-card:hover {
+      box-shadow: 0 8px 32px rgba(11,99,255,0.14);
+      transform: translateY(-2px) scale(1.02);
+    }
+    .event-info {
+      flex: 1;
+    }
+    .event-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #0b63ff;
+      margin-bottom: 6px;
+    }
+    .event-date {
+      color: #10b981;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+    .event-desc {
+      color: #374151;
+      font-size: 0.98rem;
+    }
+    .book-btn {
+      background: linear-gradient(90deg, #10b981 0%, #0b63ff 100%);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background 0.2s;
+      margin-left: 18px;
+      box-shadow: 0 2px 8px rgba(11,99,255,0.06);
+    }
+    .book-btn:hover {
+      background: linear-gradient(90deg, #0b63ff 0%, #10b981 100%);
+    }
+    .booking-form {
+      margin-top: 24px;
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+      background: #f0fdf4;
+      border-radius: 14px;
+      padding: 32px 24px;
+      box-shadow: 0 2px 8px rgba(16,185,129,0.08);
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .booking-form label {
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .booking-form input, .booking-form select {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #e5e7eb;
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+    .submit-btn {
+      background: linear-gradient(90deg, #0b63ff 0%, #10b981 100%);
+      color: #fff;
+      border: none;
+      padding: 12px 0;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 8px;
+      box-shadow: 0 2px 8px rgba(11,99,255,0.06);
+    }
+    .submit-btn:hover {
+      background: linear-gradient(90deg, #10b981 0%, #0b63ff 100%);
+    }
+    .booking-result {
+      margin-top: 12px;
+      font-weight: 600;
+      color: #10b981;
+      text-align: center;
+    }
+    footer {
+      text-align: center;
+      color: #6b7280;
+      margin: 48px 0 24px;
+      font-size: 0.98rem;
+    }
+    @media (max-width: 700px) {
+      .container { padding: 14px 6px; }
+      header h1 { font-size: 1.5rem; }
+      .booking-form { padding: 18px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Event Booking Platform</h1>
+    <p>Find and book your spot at top events easily!</p>
+  </header>
+  <nav>
+    <a href="#" class="active">Home</a>
+    <a href="#events">Events</a>
+    <a href="#bookingForm">Book</a>
+    <a href="#">Contact</a>
+  </nav>
+  <div class="container">
+    <div class="section-title" id="events">Upcoming Events</div>
+    <div class="event-list" id="eventList">
+      <!-- Events will be rendered here -->
+    </div>
+    <form class="booking-form" id="bookingForm">
+      <label for="name">Your Name:</label>
+      <input type="text" id="name" required placeholder="Enter your name" />
+      <label for="email">Email Address:</label>
+      <input type="email" id="email" required placeholder="Enter your email" />
+      <label for="tickets">Number of Tickets:</label>
+      <select id="tickets" required>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+      </select>
+      <input type="hidden" id="eventSelected" />
+      <button type="submit" class="submit-btn">Book Now</button>
+      <div class="booking-result" id="bookingResult"></div>
+    </form>
+  </div>
+  <footer>
+    &copy; 2025 Event Booking Platform. All rights reserved.
+  </footer>
+  <script>
+    // Sample events
+    const events = [
+      {
+        id: 1,
+        title: "Tech Conference 2025",
+        date: "Oct 10, 2025",
+        desc: "Join industry leaders for a day of talks, networking, and innovation."
+      },
+      {
+        id: 2,
+        title: "Music Festival",
+        date: "Nov 5, 2025",
+        desc: "Experience live performances from top artists and bands."
+      },
+      {
+        id: 3,
+        title: "Art & Culture Expo",
+        date: "Dec 2, 2025",
+        desc: "Explore exhibitions, workshops, and creative showcases."
+      }
+    ];
+
+    function renderEvents() {
+      const eventList = document.getElementById('eventList');
+      eventList.innerHTML = '';
+      events.forEach(event => {
+        const card = document.createElement('div');
+        card.className = 'event-card';
+        card.innerHTML = `
+          <div class="event-info">
+            <div class="event-title">${event.title}</div>
+            <div class="event-date">${event.date}</div>
+            <div class="event-desc">${event.desc}</div>
+          </div>
+          <button class="book-btn" data-id="${event.id}">Book</button>
+        `;
+        eventList.appendChild(card);
+      });
+    }
+
+    renderEvents();
+
+    // Booking form logic
+    document.getElementById('eventList').addEventListener('click', function(e) {
+      if (e.target.classList.contains('book-btn')) {
+        document.getElementById('bookingForm').style.display = 'flex';
+        document.getElementById('eventSelected').value = e.target.dataset.id;
+        document.getElementById('bookingResult').textContent = '';
+        window.scrollTo({ top: document.getElementById('bookingForm').offsetTop - 40, behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('bookingForm').onsubmit = function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const tickets = document.getElementById('tickets').value;
+      const eventId = document.getElementById('eventSelected').value;
+      const event = events.find(ev => ev.id == eventId);
+      const result = document.getElementById('bookingResult');
+      if (name && email && tickets && event) {
+        result.textContent = `Booking confirmed for "${event.title}" (${tickets} ticket${tickets > 1 ? 's' : ''}). Confirmation sent to ${email}.`;
+        result.style.color = "#10b981";
+        this.reset();
+        setTimeout(() => { document.getElementById('bookingForm').style.display = 'none'; }, 3000);
+      } else {
+        result.textContent = "Please fill all fields correctly.";
+        result.style.color = "#ef4444";
+      }
+    };
+  </script>
+</body>
+</html>

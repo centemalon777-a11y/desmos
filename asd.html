@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pro E-Commerce Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background: #f7fafc;
+      margin: 0;
+      color: #222;
+    }
+    header {
+      background: linear-gradient(90deg, #0b63ff 0%, #10b981 100%);
+      color: #fff;
+      padding: 40px 0 24px 0;
+      text-align: center;
+      box-shadow: 0 4px 24px rgba(11,99,255,0.08);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    header p {
+      margin: 14px 0 0;
+      font-size: 1.18rem;
+      color: #e0e7ff;
+    }
+    nav {
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      padding: 18px 0;
+      margin-bottom: 32px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav a {
+      color: #0b63ff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.08rem;
+      padding: 8px 18px;
+      border-radius: 6px;
+      transition: background 0.2s, color 0.2s;
+      position: relative;
+    }
+    nav a:hover, nav a.active {
+      background: #e0e7ff;
+      color: #10b981;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+    .products {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      justify-content: center;
+      margin-bottom: 48px;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+      padding: 28px 18px;
+      width: 260px;
+      text-align: center;
+      transition: box-shadow 0.2s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-card:hover {
+      box-shadow: 0 8px 32px rgba(11,99,255,0.14);
+      transform: translateY(-4px) scale(1.03);
+    }
+    .product-card img {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      background: #e0e7ff;
+      padding: 8px;
+      transition: box-shadow 0.2s;
+    }
+    .product-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 8px;
+    }
+    .product-desc {
+      color: #475569;
+      font-size: 0.98rem;
+      margin-bottom: 10px;
+      min-height: 36px;
+    }
+    .product-price {
+      color: #10b981;
+      font-size: 1.13rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .add-btn {
+      background: linear-gradient(90deg, #0b63ff 0%, #10b981 100%);
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background 0.2s;
+      margin-bottom: 8px;
+      box-shadow: 0 2px 8px rgba(11,99,255,0.06);
+    }
+    .add-btn:hover {
+      background: linear-gradient(90deg, #10b981 0%, #0b63ff 100%);
+    }
+    .cart {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+      padding: 28px 18px;
+      max-width: 420px;
+      margin: 0 auto 48px auto;
+      position: sticky;
+      top: 80px;
+    }
+    .cart-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0b63ff;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .cart-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 14px 0;
+    }
+    .cart-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 1rem;
+      gap: 8px;
+    }
+    .cart-list li:last-child {
+      border-bottom: none;
+    }
+    .cart-total {
+      font-weight: 700;
+      color: #10b981;
+      font-size: 1.13rem;
+      margin-bottom: 10px;
+      text-align: right;
+    }
+    .checkout-btn {
+      background: linear-gradient(90deg, #10b981 0%, #0b63ff 100%);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background 0.2s;
+      width: 100%;
+      margin-top: 8px;
+    }
+    .checkout-btn:hover {
+      background: linear-gradient(90deg, #0b63ff 0%, #10b981 100%);
+    }
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #ef4444;
+      cursor: pointer;
+      font-size: 1.1rem;
+      margin-left: 8px;
+      transition: color 0.2s;
+    }
+    .remove-btn:hover {
+      color: #b91c1c;
+    }
+    .empty-cart {
+      text-align: center;
+      color: #6b7280;
+      font-size: 1rem;
+      margin: 18px 0;
+    }
+    .banner {
+      background: linear-gradient(90deg, #e0e7ff 0%, #f7fafc 100%);
+      color: #0b63ff;
+      text-align: center;
+      padding: 18px 0;
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 32px;
+      border-radius: 0 0 18px 18px;
+      box-shadow: 0 2px 8px rgba(11,99,255,0.04);
+    }
+    footer {
+      text-align: center;
+      color: #6b7280;
+      margin: 48px 0 24px;
+      font-size: 0.98rem;
+    }
+    @media (max-width: 900px) {
+      .products { gap: 18px; }
+      .product-card { width: 48%; }
+      .cart { max-width: 100%; }
+    }
+    @media (max-width: 700px) {
+      .products { gap: 12px; }
+      .product-card { width: 100%; }
+      nav { gap: 12px; }
+      .cart { padding: 14px 6px; }
+      header h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Pro E-Commerce Store</h1>
+    <p>Shop top products with a seamless experience!</p>
+  </header>
+  <nav>
+    <a href="#" class="active">Home</a>
+    <a href="#">Shop</a>
+    <a href="#">Cart</a>
+    <a href="#">Contact</a>
+  </nav>
+  <div class="banner">
+    Free shipping on orders over ₦20,000! | 24/7 Customer Support
+  </div>
+  <div class="container">
+    <div class="products" id="products">
+      <!-- Products will be rendered here -->
+    </div>
+    <div class="cart" id="cart">
+      <div class="cart-title">Shopping Cart</div>
+      <ul class="cart-list" id="cart-list"></ul>
+      <div class="cart-total" id="cart-total"></div>
+      <button class="checkout-btn" id="checkout-btn">Checkout</button>
+    </div>
+  </div>
+  <footer>
+    &copy; 2025 Pro E-Commerce Store. All rights reserved.
+  </footer>
+  <script>
+    // Sample products with descriptions
+    const products = [
+      {
+        id: 1,
+        title: "Wireless Headphones",
+        desc: "High-quality sound, noise cancellation, and long battery life.",
+        price: 12000,
+        img: "https://cdn-icons-png.flaticon.com/512/1042/1042330.png"
+      },
+      {
+        id: 2,
+        title: "Smart Watch",
+        desc: "Track your fitness, notifications, and more with style.",
+        price: 18000,
+        img: "https://cdn-icons-png.flaticon.com/512/1042/1042343.png"
+      },
+      {
+        id: 3,
+        title: "Bluetooth Speaker",
+        desc: "Portable, powerful bass, and water-resistant for outdoor fun.",
+        price: 8500,
+        img: "https://cdn-icons-png.flaticon.com/512/1042/1042350.png"
+      },
+      {
+        id: 4,
+        title: "Laptop Bag",
+        desc: "Durable, stylish, and fits up to 15-inch laptops.",
+        price: 6500,
+        img: "https://cdn-icons-png.flaticon.com/512/1042/1042362.png"
+      }
+    ];
+
+    let cart = [];
+
+    function renderProducts() {
+      const productsDiv = document.getElementById('products');
+      productsDiv.innerHTML = '';
+      products.forEach(product => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <img src="${product.img}" alt="${product.title}" />
+          <div class="product-title">${product.title}</div>
+          <div class="product-desc">${product.desc}</div>
+          <div class="product-price">&#8358;${product.price.toLocaleString()}</div>
+          <button class="add-btn" data-id="${product.id}">Add to Cart</button>
+        `;
+        productsDiv.appendChild(card);
+      });
+    }
+
+    function renderCart() {
+      const cartList = document.getElementById('cart-list');
+      const cartTotal = document.getElementById('cart-total');
+      cartList.innerHTML = '';
+      let total = 0;
+      cart.forEach(item => {
+        total += item.price * item.qty;
+        cartList.innerHTML += `
+          <li>
+            <span>${item.title} <span style="color:#6b7280;">x${item.qty}</span></span>
+            <button class="remove-btn" data-id="${item.id}" title="Remove">&#10005;</button>
+          </li>
+        `;
+      });
+      cartTotal.textContent = total > 0 ? "Total: ₦" + total.toLocaleString() : "";
+      if (cart.length === 0) {
+        cartList.innerHTML = '<div class="empty-cart">Your cart is empty.</div>';
+      }
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      const cartItem = cart.find(item => item.id === id);
+      if (cartItem) {
+        cartItem.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      renderCart();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(item => item.id !== id);
+      renderCart();
+    }
+
+    document.getElementById('products').addEventListener('click', function(e) {
+      if (e.target.classList.contains('add-btn')) {
+        const id = parseInt(e.target.dataset.id);
+        addToCart(id);
+      }
+    });
+
+    document.getElementById('cart-list').addEventListener('click', function(e) {
+      if (e.target.classList.contains('remove-btn')) {
+        const id = parseInt(e.target.dataset.id);
+        removeFromCart(id);
+      }
+    });
+
+    document.getElementById('checkout-btn').onclick = function() {
+      if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+      }
+      alert("Thank you for shopping with us! Your order has been received.");
+      cart = [];
+      renderCart();
+    };
+
+    // Initial render
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>

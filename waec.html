@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WAEC & JAMB Practice</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background: #f7fafc;
+      margin: 0;
+      color: #222;
+    }
+    header {
+      background: linear-gradient(90deg, #0b63ff 0%, #1e293b 100%);
+      color: #fff;
+      padding: 36px 0 24px 0;
+      text-align: center;
+      box-shadow: 0 4px 24px rgba(11,99,255,0.08);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.2rem;
+      font-weight: 700;
+    }
+    header p {
+      margin: 10px 0 0;
+      font-size: 1.1rem;
+      color: #e0e7ff;
+    }
+    main {
+      max-width: 700px;
+      margin: 32px auto;
+      padding: 0 18px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+      margin-bottom: 32px;
+      padding: 28px 22px;
+      animation: fadeIn 0.7s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    h2 {
+      margin-top: 0;
+      color: #0b63ff;
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 18px;
+    }
+    .question {
+      margin-bottom: 18px;
+    }
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    label.choice {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #e6edf3;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    label.choice:hover {
+      background: #f4f6fb;
+    }
+    input[type="radio"] {
+      margin-top: 3px;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    button {
+      background: #0b63ff;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+    button.secondary {
+      background: #eef2ff;
+      color: #0b63ff;
+    }
+    .result {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .result.ok {
+      background: rgba(16,185,129,0.08);
+      border: 1px solid rgba(16,185,129,0.15);
+      color: #10b981;
+    }
+    .result.bad {
+      background: rgba(239,68,68,0.06);
+      border: 1px solid rgba(239,68,68,0.12);
+      color: #ef4444;
+    }
+    .hint {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      color: #6b7280;
+    }
+    footer {
+      text-align: center;
+      color: #6b7280;
+      margin: 40px 0 20px;
+      font-size: 0.98rem;
+    }
+    @media (max-width: 520px) {
+      main { padding: 0 8px; }
+      .card { padding: 14px 6px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>WAEC & JAMB Practice</h1>
+    <p>Test your knowledge with sample questions for WAEC and JAMB. Select a subject and start practicing!</p>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Select Exam & Subject</h2>
+      <div class="controls">
+        <select id="examSelect">
+          <option value="waec">WAEC</option>
+          <option value="jamb">JAMB</option>
+        </select>
+        <select id="subjectSelect">
+          <option value="mathematics">Mathematics</option>
+          <option value="english">English</option>
+          <option value="biology">Biology</option>
+        </select>
+        <button id="startBtn">Start Practice</button>
+      </div>
+    </section>
+    <section class="card" id="practiceSection" style="display:none;">
+      <h2 id="practiceTitle"></h2>
+      <div class="question" id="questionText"></div>
+      <div class="choices" id="choicesContainer"></div>
+      <div class="controls">
+        <button id="submitBtn">Submit Answer</button>
+        <button id="nextBtn" class="secondary" style="display:none;">Next Question</button>
+      </div>
+      <div id="feedback"></div>
+      <div class="hint" id="hintText"></div>
+    </section>
+  </main>
+  <footer>
+    &copy; 2025 WAEC & JAMB Practice. All rights reserved.
+  </footer>
+  <script>
+    // Sample questions for demonstration
+    const questions = {
+      waec: {
+        mathematics: [
+          {
+            text: "What is the value of 2x + 3 when x = 4?",
+            choices: ["11", "10", "9", "8"],
+            answer: 0,
+            hint: "Substitute x = 4 into the expression."
+          },
+          {
+            text: "Simplify: 5(2y - 3) + 4",
+            choices: ["10y - 11", "10y - 1", "10y + 1", "10y + 11"],
+            answer: 1,
+            hint: "Expand and combine like terms."
+          }
+        ],
+        english: [
+          {
+            text: "Choose the correct synonym for 'benevolent':",
+            choices: ["Kind", "Angry", "Sad", "Lazy"],
+            answer: 0,
+            hint: "Benevolent means showing kindness."
+          }
+        ],
+        biology: [
+          {
+            text: "Which organ pumps blood throughout the body?",
+            choices: ["Liver", "Heart", "Lung", "Kidney"],
+            answer: 1,
+            hint: "It's a muscular organ in the chest."
+          }
+        ]
+      },
+      jamb: {
+        mathematics: [
+          {
+            text: "Solve for x: 3x - 7 = 5",
+            choices: ["x = 4", "x = 2", "x = -4", "x = -2"],
+            answer: 0,
+            hint: "Add 7 to both sides, then divide by 3."
+          }
+        ],
+        english: [
+          {
+            text: "Fill in the blank: She _____ to school every day.",
+            choices: ["go", "goes", "going", "gone"],
+            answer: 1,
+            hint: "Third person singular present tense."
+          }
+        ],
+        biology: [
+          {
+            text: "Photosynthesis occurs mainly in the _____ of the plant.",
+            choices: ["Root", "Stem", "Leaf", "Flower"],
+            answer: 2,
+            hint: "It's the green part."
+          }
+        ]
+      }
+    };
+
+    let currentExam = "waec";
+    let currentSubject = "mathematics";
+    let currentIndex = 0;
+    let currentQuestions = [];
+
+    const examSelect = document.getElementById('examSelect');
+    const subjectSelect = document.getElementById('subjectSelect');
+    const startBtn = document.getElementById('startBtn');
+    const practiceSection = document.getElementById('practiceSection');
+    const practiceTitle = document.getElementById('practiceTitle');
+    const questionText = document.getElementById('questionText');
+    const choicesContainer = document.getElementById('choicesContainer');
+    const submitBtn = document.getElementById('submitBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const feedback = document.getElementById('feedback');
+    const hintText = document.getElementById('hintText');
+
+    startBtn.onclick = function() {
+      currentExam = examSelect.value;
+      currentSubject = subjectSelect.value;
+      currentQuestions = questions[currentExam][currentSubject];
+      currentIndex = 0;
+      showQuestion();
+      practiceSection.style.display = '';
+      feedback.innerHTML = '';
+      hintText.innerHTML = '';
+      nextBtn.style.display = 'none';
+    };
+
+    function showQuestion() {
+      const q = currentQuestions[currentIndex];
+      practiceTitle.textContent = `${currentExam.toUpperCase()} - ${capitalize(currentSubject)} Practice`;
+      questionText.textContent = q.text;
+      choicesContainer.innerHTML = '';
+      q.choices.forEach((choice, i) => {
+        const label = document.createElement('label');
+        label.className = 'choice';
+        label.innerHTML = `<input type="radio" name="choice" value="${i}"> ${choice}`;
+        choicesContainer.appendChild(label);
+      });
+      feedback.innerHTML = '';
+      hintText.innerHTML = '';
+      submitBtn.style.display = '';
+      nextBtn.style.display = 'none';
+    }
+
+    submitBtn.onclick = function() {
+      const selected = document.querySelector('input[name="choice"]:checked');
+      if (!selected) {
+        feedback.innerHTML = '<div class="result bad">Please select an answer.</div>';
+        return;
+      }
+      const q = currentQuestions[currentIndex];
+      if (parseInt(selected.value) === q.answer) {
+        feedback.innerHTML = '<div class="result ok">Correct! 🎉</div>';
+      } else {
+        feedback.innerHTML = '<div class="result bad">Incorrect. Try again or view the hint below.</div>';
+        hintText.innerHTML = "Hint: " + q.hint;
+      }
+      submitBtn.style.display = 'none';
+      nextBtn.style.display = '';
+    };
+
+    nextBtn.onclick = function() {
+      currentIndex++;
+      if (currentIndex < currentQuestions.length) {
+        showQuestion();
+      } else {
+        practiceSection.style.display = 'none';
+        alert('Practice complete! You can start again or choose another subject.');
+      }
+    };
+
+    function capitalize(str) {
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WAEC & JAMB Practice Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background: #f3f4f6;
+      margin: 0;
+      color: #222;
+    }
+    header {
+      background: linear-gradient(90deg, #0b63ff 0%, #10b981 100%);
+      color: #fff;
+      padding: 40px 0 24px 0;
+      text-align: center;
+      box-shadow: 0 4px 24px rgba(11,99,255,0.08);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    header p {
+      margin: 10px 0 0;
+      font-size: 1.15rem;
+      color: #e0e7ff;
+    }
+    nav {
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      padding: 18px 0;
+      margin-bottom: 32px;
+    }
+    nav a {
+      color: #0b63ff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.08rem;
+      padding: 8px 18px;
+      border-radius: 6px;
+      transition: background 0.2s, color 0.2s;
+    }
+    nav a.active, nav a:hover {
+      background: #e0e7ff;
+      color: #10b981;
+    }
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+    section {
+      margin-bottom: 38px;
+    }
+    .section-title {
+      font-size: 1.5rem;
+      color: #0b63ff;
+      font-weight: 700;
+      margin-bottom: 18px;
+      border-left: 5px solid #10b981;
+      padding-left: 12px;
+    }
+    .practice-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+      padding: 32px 28px;
+      margin-bottom: 24px;
+      animation: fadeIn 0.7s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    .question {
+      margin-bottom: 18px;
+      font-size: 1.08rem;
+      color: #222;
+      font-weight: 500;
+    }
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    label.choice {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #e6edf3;
+      cursor: pointer;
+      transition: background 0.2s, border 0.2s;
+      font-size: 1rem;
+    }
+    label.choice:hover {
+      background: #f0fdf4;
+      border-color: #10b981;
+    }
+    input[type="radio"] {
+      margin-top: 3px;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    button {
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+    button.secondary {
+      background: #eef2ff;
+      color: #0b63ff;
+    }
+    .result {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .result.ok {
+      background: rgba(16,185,129,0.08);
+      border: 1px solid rgba(16,185,129,0.15);
+      color: #10b981;
+    }
+    .result.bad {
+      background: rgba(239,68,68,0.06);
+      border: 1px solid rgba(239,68,68,0.12);
+      color: #ef4444;
+    }
+    .hint {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      color: #6b7280;
+    }
+    .subject-section {
+      margin-bottom: 48px;
+    }
+    .subject-header {
+      font-size: 1.18rem;
+      color: #10b981;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+    footer {
+      text-align: center;
+      color: #6b7280;
+      margin: 40px 0 20px;
+      font-size: 0.98rem;
+    }
+    @media (max-width: 700px) {
+      main { padding: 0 8px; }
+      .practice-card { padding: 14px 6px; }
+      nav { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>WAEC & JAMB Practice Hub</h1>
+    <p>Sharpen your skills with sectional practice for WAEC and JAMB. Choose a subject and start answering!</p>
+  </header>
+  <nav>
+    <a href="#waec-mathematics" class="active">WAEC Mathematics</a>
+    <a href="#waec-english">WAEC English</a>
+    <a href="#waec-biology">WAEC Biology</a>
+    <a href="#jamb-mathematics">JAMB Mathematics</a>
+    <a href="#jamb-english">JAMB English</a>
+    <a href="#jamb-biology">JAMB Biology</a>
+  </nav>
+  <main>
+    <!-- WAEC Mathematics Section -->
+    <section id="waec-mathematics" class="subject-section">
+      <div class="section-title">WAEC Mathematics</div>
+      <div id="waec-math-questions"></div>
+    </section>
+    <!-- WAEC English Section -->
+    <section id="waec-english" class="subject-section">
+      <div class="section-title">WAEC English</div>
+      <div id="waec-eng-questions"></div>
+    </section>
+    <!-- WAEC Biology Section -->
+    <section id="waec-biology" class="subject-section">
+      <div class="section-title">WAEC Biology</div>
+      <div id="waec-bio-questions"></div>
+    </section>
+    <!-- JAMB Mathematics Section -->
+    <section id="jamb-mathematics" class="subject-section">
+      <div class="section-title">JAMB Mathematics</div>
+      <div id="jamb-math-questions"></div>
+    </section>
+    <!-- JAMB English Section -->
+    <section id="jamb-english" class="subject-section">
+      <div class="section-title">JAMB English</div>
+      <div id="jamb-eng-questions"></div>
+    </section>
+    <!-- JAMB Biology Section -->
+    <section id="jamb-biology" class="subject-section">
+      <div class="section-title">JAMB Biology</div>
+      <div id="jamb-bio-questions"></div>
+    </section>
+  </main>
+  <footer>
+    &copy; 2025 WAEC & JAMB Practice Hub. All rights reserved.
+  </footer>
+  <script>
+    // More questions for each section
+    const questionBank = {
+      waec: {
+        mathematics: [
+          {
+            text: "What is the value of 2x + 3 when x = 4?",
+            choices: ["11", "10", "9", "8"],
+            answer: 0,
+            hint: "Substitute x = 4 into the expression."
+          },
+          {
+            text: "Simplify: 5(2y - 3) + 4",
+            choices: ["10y - 11", "10y - 1", "10y + 1", "10y + 11"],
+            answer: 1,
+            hint: "Expand and combine like terms."
+          },
+          {
+            text: "Find the value of √49.",
+            choices: ["5", "6", "7", "8"],
+            answer: 2,
+            hint: "Square root of 49 is?"
+          }
+        ],
+        english: [
+          {
+            text: "Choose the correct synonym for 'benevolent':",
+            choices: ["Kind", "Angry", "Sad", "Lazy"],
+            answer: 0,
+            hint: "Benevolent means showing kindness."
+          },
+          {
+            text: "Which word is a noun?",
+            choices: ["Quickly", "Table", "Run", "Blue"],
+            answer: 1,
+            hint: "A noun is a person, place, or thing."
+          },
+          {
+            text: "Fill in the blank: The boy _____ football every Saturday.",
+            choices: ["play", "plays", "playing", "played"],
+            answer: 1,
+            hint: "Third person singular present tense."
+          }
+        ],
+        biology: [
+          {
+            text: "Which organ pumps blood throughout the body?",
+            choices: ["Liver", "Heart", "Lung", "Kidney"],
+            answer: 1,
+            hint: "It's a muscular organ in the chest."
+          },
+          {
+            text: "Photosynthesis occurs mainly in the _____ of the plant.",
+            choices: ["Root", "Stem", "Leaf", "Flower"],
+            answer: 2,
+            hint: "It's the green part."
+          },
+          {
+            text: "What is the basic unit of life?",
+            choices: ["Atom", "Cell", "Tissue", "Organ"],
+            answer: 1,
+            hint: "All living things are made of this."
+          }
+        ]
+      },
+      jamb: {
+        mathematics: [
+          {
+            text: "Solve for x: 3x - 7 = 5",
+            choices: ["x = 4", "x = 2", "x = -4", "x = -2"],
+            answer: 0,
+            hint: "Add 7 to both sides, then divide by 3."
+          },
+          {
+            text: "What is the next prime number after 7?",
+            choices: ["9", "10", "11", "13"],
+            answer: 2,
+            hint: "Prime numbers are only divisible by 1 and themselves."
+          },
+          {
+            text: "Evaluate: 12 ÷ 3 × 2",
+            choices: ["2", "4", "6", "8"],
+            answer: 2,
+            hint: "Follow order of operations."
+          }
+        ],
+        english: [
+          {
+            text: "Fill in the blank: She _____ to school every day.",
+            choices: ["go", "goes", "going", "gone"],
+            answer: 1,
+            hint: "Third person singular present tense."
+          },
+          {
+            text: "Choose the antonym of 'ancient':",
+            choices: ["Old", "Modern", "Past", "History"],
+            answer: 1,
+            hint: "Antonym means opposite."
+          },
+          {
+            text: "Which sentence is correct?",
+            choices: [
+              "He go to market.",
+              "He goes to market.",
+              "He going to market.",
+              "He gone to market."
+            ],
+            answer: 1,
+            hint: "Subject-verb agreement."
+          }
+        ],
+        biology: [
+          {
+            text: "Photosynthesis occurs mainly in the _____ of the plant.",
+            choices: ["Root", "Stem", "Leaf", "Flower"],
+            answer: 2,
+            hint: "It's the green part."
+          },
+          {
+            text: "Which system controls body movement?",
+            choices: ["Digestive", "Nervous", "Respiratory", "Circulatory"],
+            answer: 1,
+            hint: "It includes the brain and nerves."
+          },
+          {
+            text: "What is the function of red blood cells?",
+            choices: [
+              "Fight infection",
+              "Carry oxygen",
+              "Digest food",
+              "Produce hormones"
+            ],
+            answer: 1,
+            hint: "They transport oxygen in blood."
+          }
+        ]
+      }
+    };
+
+    // Render questions for each section
+    function renderQuestions(sectionId, questions) {
+      const container = document.getElementById(sectionId);
+      questions.forEach((q, idx) => {
+        const card = document.createElement('div');
+        card.className = 'practice-card';
+        card.innerHTML = `
+          <div class="question"><strong>Q${idx + 1}:</strong> ${q.text}</div>
+          <form class="choices" data-answer="${q.answer}">
+            ${q.choices.map((choice, i) =>
+              `<label class="choice"><input type="radio" name="q${sectionId}${idx}" value="${i}"> ${choice}</label>`
+            ).join('')}
+          </form>
+          <div class="controls">
+            <button type="button" class="submitBtn">Submit</button>
+            <button type="button" class="showHint secondary">Show Hint</button>
+          </div>
+          <div class="result"></div>
+          <div class="hint" style="display:none;">Hint: ${q.hint}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // WAEC
+    renderQuestions('waec-math-questions', questionBank.waec.mathematics);
+    renderQuestions('waec-eng-questions', questionBank.waec.english);
+    renderQuestions('waec-bio-questions', questionBank.waec.biology);
+    // JAMB
+    renderQuestions('jamb-math-questions', questionBank.jamb.mathematics);
+    renderQuestions('jamb-eng-questions', questionBank.jamb.english);
+    renderQuestions('jamb-bio-questions', questionBank.jamb.biology);
+
+    // Event delegation for submit and hint buttons
+    document.body.addEventListener('click', function(e) {
+      if (e.target.classList.contains('submitBtn')) {
+        const card = e.target.closest('.practice-card');
+        const form = card.querySelector('form.choices');
+        const answer = parseInt(form.dataset.answer);
+        const selected = form.querySelector('input[type="radio"]:checked');
+        const resultDiv = card.querySelector('.result');
+        if (!selected) {
+          resultDiv.innerHTML = '<div class="result bad">Please select an answer.</div>';
+          return;
+        }
+        if (parseInt(selected.value) === answer) {
+          resultDiv.innerHTML = '<div class="result ok">Correct! 🎉</div>';
+        } else {
+          resultDiv.innerHTML = '<div class="result bad">Incorrect. Try again or view the hint.</div>';
+        }
+      }
+      if (e.target.classList.contains('showHint')) {
+        const card = e.target.closest('.practice-card');
+        const hintDiv = card.querySelector('.hint');
+        hintDiv.style.display = '';
+      }
+    });
+
+    // Navigation active state
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        document.querySelectorAll('nav a').forEach(l => l.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

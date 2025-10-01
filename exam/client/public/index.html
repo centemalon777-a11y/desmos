@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Exam Prep</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Navigation -->
+    <nav>
+      <button onclick="showPage('login')">Login</button>
+      <button onclick="showPage('dashboard')">Dashboard</button>
+      <button onclick="showPage('progress')">Progress</button>
+      <button onclick="showPage('lectures')">Lectures</button>
+      <button onclick="showPage('quizzes')">Quizzes</button>
+      <button onclick="showPage('history')">History</button>
+      <button onclick="showPage('scores')">Scores</button>
+      <button onclick="showPage('exam')">Exam</button>
+    </nav>
+    <!-- Pages -->
+    <section id="login" class="page">
+      <div class="login-container">
+        <div class="login-logo">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Exam_icon.png" alt="Logo" width="64" height="64">
+        </div>
+        <h2>Welcome Back</h2>
+        <form class="login-form">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" placeholder="Enter your username" required>
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password" required>
+          <button type="submit">Login</button>
+        </form>
+        <div class="login-footer">
+          <a href="#" onclick="alert('Contact admin to reset password.')">Forgot password?</a>
+        </div>
+      </div>
+    </section>
+    <section id="dashboard" class="page" style="display:none">
+      <h2>Dashboard</h2>
+      <p>Welcome! Select your field and class.</p>
+      <!-- Add dashboard content here -->
+    </section>
+    <section id="progress" class="page" style="display:none">
+      <h2>Progress Bar</h2>
+      <div class="progress-bar">
+        <div class="progress" style="width: 40%"></div>
+      </div>
+      <!-- Add progress details here -->
+    </section>
+    <section id="lectures" class="page" style="display:none">
+      <h2>Lectures</h2>
+      <p>Topics for Science, Arts, Commercial, etc.</p>
+      <!-- Add lectures content here -->
+    </section>
+    <section id="quizzes" class="page" style="display:none">
+      <h2>Quizzes</h2>
+      <p>Take quizzes on different topics.</p>
+      <!-- Add quizzes content here -->
+    </section>
+    <section id="history" class="page" style="display:none">
+      <h2>History</h2>
+      <p>Your activity history will appear here.</p>
+      <!-- Add history content here -->
+    </section>
+    <section id="scores" class="page" style="display:none">
+      <h2>Scores</h2>
+      <p>Your scores will appear here.</p>
+      <!-- Add scores content here -->
+    </section>
+    <section id="exam" class="page" style="display:none">
+      <h2>Exam Section</h2>
+      <p>Start your exam here.</p>
+      <!-- Add exam content here -->
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WAEC Past Questions Practice</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 20px auto; padding: 20px; line-height: 1.6; }
+    h1 { color: #0b74de; }
+    select, button { padding: 10px; margin: 10px 0; border-radius: 6px; border: 1px solid #ccc; }
+    .question { margin: 20px 0; padding: 15px; border: 1px solid #ccc; border-radius: 8px; }
+    .options label { display: block; margin: 8px 0; cursor: pointer; }
+    button { background: #0b74de; color: #fff; border: none; cursor: pointer; }
+    button:hover { background: #094c9e; }
+    .result { margin-top: 15px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>WAEC Past Questions Practice</h1>
+  <p>Select the Year and Subject to start practicing:</p>
+
+  <!-- Dropdowns -->
+  <label>Year: 
+    <select id="yearSelect">
+      <option value="2001">2001</option>
+      <option value="2002">2002</option>
+      <option value="2003">2003</option>
+    </select>
+  </label>
+
+  <label>Subject: 
+    <select id="subjectSelect">
+      <option value="maths">Mathematics</option>
+      <option value="english">English</option>
+      <option value="biology">Biology</option>
+    </select>
+  </label>
+
+  <button onclick="loadQuestions()">Load Questions</button>
+
+  <div id="quiz"></div>
+  <button id="checkBtn" style="display:none;" onclick="checkAnswers()">Check Answers</button>
+  <div id="score" class="result"></div>
+
+  <script>
+    // Sample Question Bank (replace with real WAEC questions you enter)
+    const questionBank = {
+      "2001": {
+        "maths": [
+          {
+            q: "Simplify: (2x + 3) – (x – 5).",
+            options: ["A) x + 8", "B) x – 2", "C) 3x – 2", "D) x + 2"],
+            answer: 0
+          },
+          {
+            q: "The mean of five numbers is 12. Four of the numbers are 8, 10, 15, 13. Find the fifth.",
+            options: ["A) 12", "B) 14", "C) 15", "D) 16"],
+            answer: 1
+          }
+        ],
+        "english": [
+          {
+            q: "Choose the correct synonym: The word 'benevolent' means?",
+            options: ["A) Kind", "B) Angry", "C) Sad", "D) Weak"],
+            answer: 0
+          }
+        ]
+      },
+      "2002": {
+        "maths": [
+          {
+            q: "Solve for x: 3x – 4 = 11.",
+            options: ["A) 3", "B) 4", "C) 5", "D) 6"],
+            answer: 2
+          }
+        ],
+        "biology": [
+          {
+            q: "Which organelle is called the powerhouse of the cell?",
+            options: ["A) Nucleus", "B) Ribosome", "C) Mitochondrion", "D) Golgi body"],
+            answer: 2
+          }
+        ]
+      }
+    };
+
+    const quizDiv = document.getElementById("quiz");
+    const checkBtn = document.getElementById("checkBtn");
+
+    function loadQuestions(){
+      quizDiv.innerHTML = "";
+      document.getElementById("score").innerText = "";
+      
+      const year = document.getElementById("yearSelect").value;
+      const subject = document.getElementById("subjectSelect").value;
+
+      if(!questionBank[year] || !questionBank[year][subject]){
+        quizDiv.innerHTML = "<p>No questions available for this selection yet.</p>";
+        checkBtn.style.display = "none";
+        return;
+      }
+
+      const questions = questionBank[year][subject];
+      questions.forEach((item, i) => {
+        const qDiv = document.createElement("div");
+        qDiv.className = "question";
+        qDiv.innerHTML = `<p>${i+1}. ${item.q}</p>`;
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "options";
+        item.options.forEach((opt, j) => {
+          optsDiv.innerHTML += `<label><input type='radio' name='q${i}' value='${j}'> ${opt}</label>`;
+        });
+        qDiv.appendChild(optsDiv);
+        quizDiv.appendChild(qDiv);
+      });
+      checkBtn.style.display = "block";
+    }
+
+    function checkAnswers(){
+      const year = document.getElementById("yearSelect").value;
+      const subject = document.getElementById("subjectSelect").value;
+      const questions = questionBank[year][subject];
+
+      let score = 0;
+      questions.forEach((item, i) => {
+        const radios = document.getElementsByName("q"+i);
+        radios.forEach(r => {
+          if(r.checked && parseInt(r.value) === item.answer){
+            score++;
+          }
+        });
+      });
+
+      document.getElementById("score").innerText =
+        `You scored ${score} out of ${questions.length}`;
+    }
+  </script>
+</body>
+</html>

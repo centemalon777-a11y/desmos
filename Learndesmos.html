@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn Desmos for SAT</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4faff;
+      color: #1a2a3a;
+    }
+
+    /* Navigation */
+    nav {
+      background-color: #0077b6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    nav .logo {
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-decoration: none;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: color 0.3s ease;
+    }
+    nav ul li a:hover {
+      color: #caf0f8;
+    }
+
+    /* Hero */
+    header {
+      padding: 0 20px;
+      margin-top: 65px;
+      background: linear-gradient(
+        rgba(0, 119, 182, 0.7), 
+        rgba(0, 119, 182, 0.7)
+      ), url('math-bg.jpg') no-repeat center center;
+      background-size: cover;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+    }
+    header h1 {
+      font-size: 4rem;
+      margin-bottom: 0.5rem;
+    }
+    header p {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      max-width: 600px;
+    }
+    .btn {
+      background-color: #0096c7;
+      color: #fff;
+      border: none;
+      padding: 1rem 3rem;
+      font-size: 1.2rem;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      text-decoration: none;
+    }
+    .btn:hover {
+      background-color: #023e8a;
+    }
+
+    /* Main */
+    main {
+      max-width: 1200px;
+      margin: 3rem auto 5rem;
+      padding: 0 20px;
+    }
+    .intro {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .intro h2 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .intro p {
+      font-size: 1.1rem;
+      color: #444;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .lesson-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .lesson-item {
+      background-color: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+    .lesson-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+    .lesson-item img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+    }
+    .lesson-item-content {
+      padding: 1rem 1.5rem;
+    }
+    .lesson-item-content h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.5rem;
+      color: #023e8a;
+    }
+    .lesson-btn {
+      background-color: #0096c7;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .lesson-btn:hover {
+      background-color: #0077b6;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      background-color: #e7f5ff;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .testimonials h2 {
+      font-size: 28px;
+      margin-bottom: 40px;
+      color: #1a2a3a;
+    }
+    .testimonial-container {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+    .testimonial {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      width: 280px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      font-style: italic;
+    }
+    .testimonial img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+    .testimonial .stars {
+      color: #ffa500;
+      font-size: 18px;
+      margin-top: 10px;
+    }
+    .testimonial h4 {
+      margin-top: 15px;
+      font-weight: normal;
+      color: #0077b6;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #023e8a;
+      color: #fff;
+      text-align: center;
+      padding: 20px 10px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <nav>
+      <a href="#" class="logo">Desmos SAT</a>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#lessons">Lessons</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <header>
+      <h1>Master SAT Math with Desmos</h1>
+      <p>Learn algebra, functions, and statistics using Desmos to boost your SAT score.</p>
+      <a href="#lessons" class="btn">Start Learning</a>
+    </header>
+
+    <main>
+      <section class="intro">
+        <h2>Interactive Desmos Lessons</h2>
+        <p>Explore key SAT math topics with interactive Desmos activities and tutorials designed to improve your problem-solving skills.</p>
+      </section>
+
+      <section id="lessons" class="lesson-gallery">
+        <article class="lesson-item">
+          <img src="systems.jpg" alt="Systems of Equations"/>
+          <div class="lesson-item-content">
+            <h3>Systems of Equations</h3>
+            <a href="system.html" target="_blank">
+              <button class="lesson-btn">Learn in Desmos</button>
+            </a>
+          </div>
+        </article>
+        <article class="lesson-item">
+          <img src="functions.jpg" alt="Functions"/>
+          <div class="lesson-item-content">
+            <h3>Function Transformations</h3>
+            <a href="https://www.desmos.com/calculator" target="_blank">
+              <button class="lesson-btn">Learn in Desmos</button>
+            </a>
+          </div>
+        </article>
+        <article class="lesson-item">
+          <img src="statistics.jpg" alt="Statistics"/>
+          <div class="lesson-item-content">
+            <h3>Statistics & Probability</h3>
+            <a href="https://www.desmos.com/calculator" target="_blank">
+              <button class="lesson-btn">Learn in Desmos</button>
+            </a>
+          </div>
+        </article>
+        <article class="lesson-item">
+          <img src="optimization.jpg" alt="Optimization"/>
+          <div class="lesson-item-content">
+            <h3>Minimum & Maximum</h3>
+            <a href="minimum.html" target="_blank">
+              <button class="lesson-btn">Learn</button>
+            </a>
+          </div>
+        </article>
+              <article class="lesson-item">
+          <img src="functions.jpg" alt="Functions"/>
+          <div class="lesson-item-content">
+            <h3>ALL DESMOS USES</h3>
+            <a href="https://www.desmos.com/calculator" target="_blank">
+              <button class="lesson-btn">Learn in Desmos</button>
+            </a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <section class="testimonials">
+      <h2>What Students Say</h2>
+      <div class="testimonial-container">
+        <div class="testimonial">
+          <img src="student1.jpg" alt="Student 1" />
+          <p>"Desmos helped me finally understand systems of equations. My SAT math score went up by 120 points!"</p>
+          <div class="stars">★★★★★</div>
+          <h4>- Sarah</h4>
+        </div>
+        <div class="testimonial">
+          <img src="student2.jpg" alt="Student 2" />
+          <p>"I improved my problem-solving speed using Desmos. Highly recommended for SAT prep."</p>
+          <div class="stars">★★★★☆</div>
+          <h4>- Daniel</h4>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2025 Desmos SAT Learning. All rights reserved.
+    </footer>
+  </section>
+</body>
+</html>
